@@ -1,0 +1,1495 @@
+DEVOPS
+Ateliers Pratiques
+Dr.BOUKIL
+Culture · Git · CI/CD · IaC · Docker · Kubernetes · Cloud ·
+Observabilité · DevSecOps · SRE
+Introduction générale
+Le DevOps (Development and Operations) est une approche qui vise à rapprocher
+les équipes de développement et d’exploitation afin d’améliorer la collaboration,
+d’automatiser les processus et d’accélérer la livraison de logiciels fiables, sécurisés
+et de qualité. Il repose sur une culture de collaboration, de responsabilité partagée
+et d’amélioration continue, ainsi que sur un ensemble de pratiques et de
+technologies couvrant l’ensemble du cycle de vie des applications, depuis la
+conception et le développement jusqu’au déploiement, à la supervision et à la
+maintenance en production.
+Ce manuel de travaux pratiques a pour objectif de permettre aux apprenants de
+découvrir et de mettre en œuvre les principaux concepts, outils et pratiques du
+DevOps à travers des activités progressives et des mises en situation concrètes. Il
+aborde notamment la culture DevOps, la gestion du code source avec Git,
+l’intégration et le déploiement continus (CI/CD), l’automatisation des
+infrastructures (Infrastructure as Code – IaC), la conteneurisation avec Docker et
+l’orchestration avec Kubernetes. Il introduit également le Cloud Computing,
+l’observabilité, qui s’appuie sur les logs, les métriques et les traces pour
+comprendre le comportement des applications, ainsi que le DevSecOps, qui intègre
+les exigences de sécurité tout au long du cycle de développement, et le Site
+Reliability Engineering (SRE), qui vise à renforcer la fiabilité, la disponibilité et la
+performance des systèmes informatiques.
+À l’issue de ce manuel, l’apprenant devra être capable de comprendre le
+fonctionnement d’une chaîne DevOps, de manipuler les outils fondamentaux
+associés à ses différentes étapes et de concevoir un processus simple d’intégration,
+de livraison et de déploiement d’une application. L’approche pédagogique privilégie
+la pratique, l’expérimentation et la résolution de problèmes afin de développer des
+compétences techniques directement mobilisables dans des projets informatiques
+réels.
+2
+Table des matières
+Atelier 1 : Gestion du code source avec Git 4
+1. Installation et configuration 4
+Étape 1 — Installer Git 4
+Étape 2 — Ouvrir Git Bash 4
+2. Créer le projet 5
+3. Créer les premiers fichiers 5
+4. Initialiser le dépôt et réaliser un commit 6
+5. Gérer les branches 7
+6. Publier le projet sur GitHub 7
+7. Simuler un conflit de fusion 8
+8. Ignorer les fichiers inutiles 9
+9. Créer une version stable 10
+10. exercice d'évaluation 10
+Atelier 2 : Gestion avancée du code source avec Git et stratégies de versionnement
+11
+1. Objectifs pédagogiques 11
+2. Contexte du TP 11
+3. Environnement de travail 11
+4. Travail à réaliser 12
+Partie 1 — Initialisation et historique du projet 12
+Partie 2 — Mettre en place une stratégie de branches 13
+Partie 3 — Gérer un conflit de fusion 15
+Partie 4 — Utiliser git stash 16
+Partie 5 — Comprendre merge, rebase et cherry-pick 17
+Partie 6 — Corriger l’historique avec revert et reset 18
+Partie 7 — Gestion des versions avec Semantic Versioning 19
+Partie 8 — Simuler une correction urgente (hotfix) 20
+Partie 9 — Publier le projet sur GitHub 21
+5. Travail de synthèse à rendre 21
+Atelier 3 : Mise en place d’une chaîne CI/CD avec GitHub Actions 22
+1. Objectifs pédagogiques 22
+2. Contexte du TP 22
+3. Architecture de la chaîne CI/CD 22
+4. Partie 1 : Préparer le projet pour les tests automatiques 23
+3
+Étape 1 — Installer Node.js 23
+Étape 2 — Créer une fonction de validation testable 23
+Étape 3 — Modifier index.html 24
+Étape 4 — Modifier app.js 24
+Étape 5 — Créer les tests unitaires 24
+Étape 6 — Exécuter les tests localement 25
+5. Partie 2 : Créer le premier pipeline CI 26
+Étape 1 — Créer le dossier des workflows 26
+Étape 2 — Écrire le workflow CI 26
+Étape 3 — Envoyer les modifications vers GitHub 27
+Étape 4 — Observer l’exécution du pipeline 27
+Étape 5 — Simuler un échec de CI 27
+6. Partie 3 : Intégrer le contrôle qualité dans le workflow de développement 28
+Étape 1 — Créer une branche de fonctionnalité 28
+Étape 2 — Créer un pull request 29
+Étape 3 — Observer le cycle de travail 29
+7. Partie 4 : Déployer automatiquement avec GitHub Pages 29
+Étape 1 — Vérifier le dépôt 29
+Étape 2 — Configurer GitHub Pages 30
+Étape 3 — Créer le workflow de déploiement 30
+Étape 4 — Publier la version 32
+8. Partie 5 :Gestion des versions et publication d’une release 32
+Étape 1 — Créer un tag de version 32
+Étape 2 — Vérifier le résultat 32
+9. Travail demandé 33
+10. Ressources officielles 33
+4
+Atelier 1 : Gestion du code source avec Git
+Outils : Git for Windows, Git Bash, VS Code et GitHub ou GitLab pour le travail
+collaboratif
+1. Installation et configuration
+Étape 1 — Installer Git
+Télécharger Git depuis le site officiel :
+Télécharger Git for Windows
+Pendant l'installation, conserver les options par défaut. Git Bash sera installé
+automatiquement.
+Étape 2 — Ouvrir Git Bash
+Ouvrir le menu Démarrer, rechercher Git Bash, puis lancer l'application.
+Vérifier l'installation :
+git --version
+Configurer l'identité :
+git config --global user.name "apprenant DevOps"
+git config --global user.email "apprenant@example.com"
+Vérifier :
+git config --list
+2. Créer le projet
+Dans Git Bash, exécuter :
+cd /Desktop
+mkdir gestion-apprenants
+cd gestion-apprenants
+git init
+Utiliser cd ~ si le chemin n’exixte pas , puis créer le projet dans le répertoire
+personnel.
+Créer les fichiers : touch index.html style.css app.js README.md
+La structure attendue est :(Ouvrir le dossier dans VS Code)
+gestion-apprenants/
+├── index.html
+├── style.css
+├── app.js
+└── README.md
+5
+3. Créer les premiers fichiers
+Dans index.html :
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Gestion des apprenants</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Gestion des apprenants</h1>
+<p id="message">Bienvenue dans notre application.</p>
+<button onclick="afficherMessage()">
+Afficher un message
+</button>
+<script src="app.js"></script>
+</body>
+</html>
+Dans style.css :
+body {
+font-family: Arial, sans-serif;
+margin: 30px;
+}
+h1 {
+color: navy;
+}
+button {
+padding: 10px;
+cursor: pointer;
+}
+Dans app.js :
+function afficherMessage() {
+document.getElementById("message").textContent =
+"Application prête à être utilisée !";
+}
+6
+Dans README.md :
+# Gestion des apprenants
+Application web TP Git et DevOps.
+## Fonctionnalités
+- Affichage d'un message
+- Interface HTML et CSS
+- Interaction JavaScript
+Enregistrer les quatre fichiers dans VS Code.
+4. Initialiser le dépôt et réaliser un commit
+Dans Git Bash, depuis le dossier du projet :
+git status
+git add .
+git status
+git commit -m "Initialisation de l'application"
+git log --oneline
+À comprendre :
+● git status : affiche l'état des fichiers.
+● git add . : prépare les modifications.
+● git commit : enregistre un instantané dans l'historique local.
+● git log --oneline : affiche l'historique de manière concise.
+Question : pourquoi faut-il exécuter git add avant git commit ?
+5. Gérer les branches
+Créer une branche pour ajouter le nombre d'apprenants :
+git switch -c feature/nombre-apprenants
+Dans index.html, ajouter sous le paragraphe de bienvenue :
+<p>Nombre d'apprenants : <span id="total">3</span></p>
+Enregistrer :
+7
+git add index.html
+git commit -m "Ajout du nombre d'apprenants"
+Fusionner la fonctionnalité dans la branche principale :
+git switch main
+git merge feature/nombre-apprenants
+Si Git a créé une branche principale nommée master, remplacer main par master.
+Pour standardiser le nom en main, il est également possible d'exécuter git branch
+-M main avant la première publication distante.
+6. Publier le projet sur GitHub
+Créer un compte si nécessaire : GitHub.
+1. Cliquer sur New repository.
+2. Nommer le dépôt gestion-apprenants.
+3. Créer le dépôt sans README préexistant.
+4. Copier son URL HTTPS.
+Dans Git Bash, remplacer l'URL ci-dessous par celle de votre dépôt :
+git remote add origin
+https://github.com/VOTRE_COMPTE/gestion-apprenants.git
+git branch -M main
+git push -u origin main
+Si Git demande une authentification, suivre le mécanisme proposé par GitHub, par
+exemple la connexion via navigateur ou un gestionnaire d'identifiants. Un mot de
+passe classique de compte GitHub ne remplace pas un jeton d'accès personnel pour
+les opérations Git HTTPS.
+7. Simuler un conflit de fusion
+Dans README.md, la première ligne doit initialement être :
+# Gestion des apprenants
+Créer la première branche :
+git switch -c feature/titre-universitaire
+8
+Remplacer le titre par :
+# Application de gestion universitaire
+Puis :
+git add README.md
+git commit -m "Modification du titre universitaire"
+git switch main
+Créer une seconde branche depuis main :
+git switch -c feature/titre-plateforme
+Remplacer le même titre par :
+# Plateforme de gestion des apprenants
+Puis :
+git add README.md
+git commit -m "Modification du titre de la plateforme"
+Revenir sur main et fusionner les deux branches successivement :
+git switch main
+git merge feature/titre-universitaire
+git merge feature/titre-plateforme
+La deuxième fusion devrait provoquer un conflit. Ouvrir README.md dans VS
+Code, choisir le titre à conserver, supprimer les marqueurs de conflit, puis :
+git add README.md
+git commit -m "Résolution du conflit sur le titre"
+8. Ignorer les fichiers inutiles
+Créer un fichier .gitignore à la racine du projet. Dans VS Code, utiliser Nouveau
+fichier et saisir exactement .gitignore comme nom.
+Contenu :
+*.tmp
+9
+*.log
+.env
+node_modules/
+.DS_Store
+Thumbs.db
+Tester :
+touch test.log
+git status
+Le fichier test.log doit être ignoré par Git.
+Sous Windows, touch fonctionne dans Git Bash, mais pas nécessairement dans
+l'invite de commandes classique (cmd). Dans PowerShell, on peut utiliser :
+New-Item test.log -ItemType File
+9. Créer une version stable
+Après validation de l'application :
+git tag -a v1.0.0 -m "Première version stable"
+git tag
+git show v1.0.0
+git push origin v1.0.0
+Le tag v1.0.0 permet d'identifier précisément la version stable du code.
+10. exercice d'évaluation
+Réaliser les opérations suivantes :
+1. Créer une branche feature/recherche-apprenants.
+2. Ajouter un champ de recherche dans index.html.
+3. Enregistrer les modifications dans un commit.
+4. Publier la branche sur GitHub.
+5. Ouvrir une Pull Request.
+6. Fusionner la fonctionnalité après revue du code.
+7. Créer le tag v1.1.0.
+Livrable attendu : un dépôt GitHub contenant le code source, plusieurs commits,
+des branches, un fichier .gitignore et les tags de version.
+10
+Atelier 2 : Gestion avancée du code source avec Git
+et stratégies de versionnement
+1. Objectifs pédagogiques
+● Appliquer une stratégie de branches pour organiser le développement
+collaboratif.
+● Utiliser merge, rebase, cherry-pick et stash.
+● Résoudre des conflits de fusion.
+● Gérer les versions avec les tags et le versionnement sémantique (Semantic
+Versioning).
+● Utiliser revert et reset pour corriger l’historique Git en comprenant leurs
+différences.
+● Simuler un workflow professionnel de gestion du code source.
+2. Contexte du TP
+Une équipe de développeurs travaille sur une application web appelée Gestion des
+apprenants. Une première version existe déjà. L’équipe doit ajouter de nouvelles
+fonctionnalités, corriger des bugs et préparer une livraison officielle sans perturber
+la branche principale.
+Les apprenants jouent le rôle de développeurs d’une équipe logicielle et doivent
+gérer les différentes versions du projet avec Git.
+3. Environnement de travail
+Vérifier que Git est installé dans Git Bash :
+git --version
+Configurer l’identité Git si cela n’a pas déjà été fait :
+git config --global user.name "Nom apprenant"
+git config --global user.email "apprenant@example.com"
+Créer le dossier du TP :
+mkdir tp2-gestion-avancee
+cd tp2-gestion-avancee
+git init
+git branch -M main
+Créer les fichiers du projet :
+touch README.md index.html app.js
+11
+Sous Git Bash pour Windows, la commande touch est disponible. Vous pouvez
+aussi créer les fichiers directement dans VS Code.
+4. Travail à réaliser
+Partie 1 — Initialisation et historique du projet
+Étape 1 : ajouter le contenu initial au fichier README.md :
+# Gestion des apprenants
+Application web pour gérer une liste d'apprenants.
+Version : 1.0.0
+## Fonctionnalités
+- Afficher les apprenants
+- Ajouter un apprenant
+Dans index.html, saisir :
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Gestion des apprenants</title>
+</head>
+<body>
+<h1>Gestion des apprenants</h1>
+<input id="nom" placeholder="Nom de l'apprenant">
+<button onclick="ajouterapprenant()">Ajouter</button>
+<ul id="liste"></ul>
+<script src="app.js"></script>
+</body>
+</html>
+Dans app.js, saisir :
+function ajouterapprenant() {
+const champ = document.getElementById("nom");
+const nom = champ.value.trim();
+if (nom === "") {
+alert("Veuillez saisir un nom.");
+return;
+}
+const element = document.createElement("li");
+element.textContent = nom;
+12
+document.getElementById("liste").appendChild(element);
+champ.value = "";
+}
+Étape 2 : enregistrer la première version dans Git.
+git status
+git add .
+git commit -m "feat: initialiser l'application de gestion des apprenants"
+git log --oneline
+Questions :
+1. Quelle est la différence entre git add et git commit ?
+2. À quoi sert git status ?
+3. Quelle information affiche git log --oneline ?
+Partie 2 — Mettre en place une stratégie de branches
+L’équipe décide d’utiliser une stratégie inspirée de Git Flow avec les branches
+suivantes :
+● main : versions stables et livrées.
+● develop : intégration des fonctionnalités en cours.
+● feature/* : développement d’une fonctionnalité.
+● hotfix/* : correction urgente en production.
+Schéma de la stratégie
+main — versions stables
+develop — intégration
+feature/*
+Nouvelles fonctions
+hotfix/*
+Corrections urgentes
+Étape 1 : créer la branche d’intégration.
+git switch -c develop
+git push -u origin develop
+Si le dépôt distant origin n’est pas encore configuré, ignorez la dernière
+commande pour le moment.
+Étape 2 : créer une branche dédiée à la fonctionnalité de suppression.
+git switch -c feature/suppression-apprenant
+13
+Modifier app.js pour ajouter cette fonction à la fin du fichier :
+function supprimerapprenant(bouton) {
+bouton.parentElement.remove();
+}
+Modifier également la fonction ajouterapprenant() en ajoutant, juste après
+element.textContent = nom; :
+const bouton = document.createElement("button");
+bouton.textContent = "Supprimer";
+bouton.onclick = function () {
+supprimerapprenant(bouton);
+};
+element.appendChild(bouton);
+Enregistrer la fonctionnalité :
+git add app.js
+git commit -m "feat: ajouter la suppression des apprenants"
+Étape 3 : intégrer la fonctionnalité dans develop.
+git switch develop
+git merge --no-ff feature/suppression-apprenant
+L’option --no-ff crée un commit de fusion explicite, même si une avance rapide
+était possible.
+Questions :
+1. Pourquoi créer une branche par fonctionnalité ?
+2. Quelle différence existe-t-il entre main et develop ?
+3. Quel est l’intérêt de --no-ff ?
+Partie 3 — Gérer un conflit de fusion
+Un conflit apparaît lorsque Git ne peut pas déterminer automatiquement comment
+combiner certaines modifications.
+Étape 1 : créer deux branches à partir de develop.
+git switch develop
+git switch -c feature/modification-titre
+Dans README.md, remplacer le titre par :
+# Plateforme universitaire des apprenants
+14
+Puis enregistrer :
+git add README.md
+git commit -m "docs: modifier le titre de la documentation"
+Étape 2 : créer une deuxième branche depuis develop.
+git switch develop
+git switch -c feature/modification-description
+Dans README.md, remplacer le titre par :
+# Application de suivi académique
+Puis enregistrer :
+git add README.md
+git commit -m "docs: actualiser le titre du projet"
+Étape 3 : fusionner les deux branches dans develop.
+git switch develop
+git merge --no-ff feature/modification-titre
+git merge --no-ff feature/modification-description
+La deuxième fusion peut provoquer un conflit.
+Étape 4 : résoudre le conflit.
+Ouvrir README.md. Git peut afficher une structure similaire à celle-ci :
+<<<<<<< HEAD
+# Plateforme universitaire des apprenants
+=======
+# Application de suivi académique
+>>>>>>> feature/modification-description
+Remplacer ces lignes par un seul titre retenu par l’équipe, par exemple :
+# Plateforme de gestion académique des apprenants
+Puis finaliser la fusion :
+git add README.md
+git commit -m "merge: resoudre le conflit de documentation"
+15
+Questions :
+1. Que représentent <<<<<<<, ======= et >>>>>>> ?
+2. Pourquoi Git ne peut-il pas résoudre automatiquement ce conflit ?
+3. Pourquoi faut-il vérifier le fichier avant de valider la résolution ?
+Partie 4 — Utiliser git stash
+Le développeur travaille sur une fonctionnalité, mais doit passer temporairement à
+une autre tâche sans enregistrer son travail dans un commit.
+Étape 1 : créer une modification non validée dans app.js, par exemple ajouter un
+commentaire :
+// Fonctionnalité de recherche en cours de développement
+Étape 2 : mettre cette modification de côté.
+git stash push -m "travail temporaire sur la recherche"
+git status
+git stash list
+Étape 3 : récupérer la modification.
+git stash pop
+À retenir :
+● git stash met temporairement de côté les modifications locales suivies
+par Git.
+● git stash list affiche les éléments sauvegardés.
+● git stash pop restaure le dernier élément et le retire normalement de la
+liste.
+● git stash apply restaure un élément sans le supprimer de la liste.
+Question : dans quelle situation stash est-il plus pratique qu’un commit ?
+16
+Partie 5 — Comprendre merge, rebase et cherry-pick
+Ces trois commandes permettent de récupérer des modifications, mais elles ne
+fonctionnent pas de la même manière.
+Commande Utilité principale
+git merge Fusionner une branche dans une autre en conservant
+l’historique des branches.
+git rebase Rejouer les commits d’une branche sur une autre base afin de
+linéariser l’historique.
+git
+cherry-pick
+Appliquer un commit précis sur la branche courante.
+Exercice A — Rebase
+git switch develop
+git switch -c feature/recherche
+Ajouter dans app.js un commentaire :
+// Recherche d'un apprenant par son nom
+Enregistrer :
+git add app.js
+git commit -m "feat: preparer la recherche"
+Revenir sur develop et effectuer un nouveau commit indépendant, par exemple en
+ajoutant une ligne à README.md.
+git switch develop
+Modifier README.md, puis :
+git add README.md
+git commit -m "docs: preciser le contexte du projet"
+git switch feature/recherche
+git rebase develop
+Observer le résultat :
+17
+git log --oneline --graph --all
+Exercice B — Cherry-pick
+Identifier le commit de préparation de la recherche :
+git log --oneline feature/recherche
+Noter son identifiant, puis créer une branche de démonstration à partir de
+develop :
+git switch develop
+git switch -c demo/cherry-pick
+git cherry-pick IDENTIFIANT_DU_COMMIT
+Remplacer IDENTIFIANT_DU_COMMIT par l’identifiant réel obtenu
+précédemment.
+Questions :
+1. Quelle différence voyez-vous entre l’historique après merge et après
+rebase ?
+2. Pourquoi rebase est-il généralement à éviter sur une branche partagée déjà
+publiée ?
+3. Dans quel cas cherry-pick est-il utile pour transférer une correction
+urgente ?
+Partie 6 — Corriger l’historique avec revert et reset
+Ces commandes sont importantes pour corriger des erreurs, mais elles ont des
+effets différents.
+Étape 1 : créer un commit volontairement inutile sur la branche de démonstration.
+git switch demo/cherry-pick
+Ajouter un commentaire inutile dans app.js, puis :
+git add app.js
+git commit -m "test: commit inutile pour exercice"
+git log --oneline -3
+Étape 2 : annuler ce commit avec revert.
+Récupérer l’identifiant du commit inutile puis exécuter :
+18
+git revert IDENTIFIANT_DU_COMMIT
+Cette commande crée un nouveau commit qui annule les changements du commit
+ciblé, sans effacer l’historique précédent.
+Étape 3 : tester reset sur une branche temporaire.
+git switch -c demo/reset
+Créer un commit de test, puis revenir d’un commit en arrière :
+git reset --soft HEAD~1
+git status
+Le commit disparaît de l’extrémité de l’historique local, mais les modifications
+restent dans l’index, prêtes à être recommitées.
+Pour comparer les modes, on peut utiliser :
+● git reset --soft HEAD~1 : conserve les modifications dans l’index.
+● git reset --mixed HEAD~1 : conserve les modifications dans le
+répertoire de travail, mais les retire de l’index.
+● git reset --hard HEAD~1 : réinitialise aussi les fichiers suivis. Les
+modifications concernées peuvent être perdues.
+N’utilisez pas reset --hard sur un travail important ou partagé.
+Partie 7 — Gestion des versions avec Semantic Versioning
+Le versionnement sémantique suit généralement le format :
+MAJOR.MINOR.PATCH
+MAJOR : Changement incompatible
+MINOR : Nouvelle fonctionnalité compatible
+PATCH : Correction compatible
+Exemple : 1.2.3
+Exemples :
+● 1.0.0 : première version stable.
+● 1.1.0 : ajout d’une fonctionnalité compatible.
+19
+● 1.1.1 : correction d’un bug.
+● 2.0.0 : changement incompatible avec la version précédente.
+Étape 1 : préparer une version stable.
+git switch develop
+git status
+git log --oneline --graph
+Vérifier que les modifications à livrer sont intégrées et que le projet fonctionne.
+Étape 2 : fusionner develop dans main.
+git switch main
+git merge --no-ff develop -m "release: preparer la version 1.0.0"
+Étape 3 : créer un tag de version.
+git tag -a v1.0.0 -m "Version stable 1.0.0"
+git tag
+git show v1.0.0
+Le tag permet d’identifier précisément le commit correspondant à une livraison.
+Partie 8 — Simuler une correction urgente (hotfix)
+Un bug critique est découvert dans la version stable. L’équipe doit corriger le
+problème sans attendre la prochaine évolution de develop.
+Étape 1 : créer une branche à partir de main.
+git switch main
+git switch -c hotfix/validation-nom
+Étape 2 : renforcer la validation des noms dans app.js.
+Remplacer la ligne : const nom = champ.value.trim();
+par : const nom = champ.value.trim();
+if (nom.length < 2) {
+alert("Le nom doit contenir au moins deux caractères.");
+return; }
+Attention : vérifier que le reste de la fonction reste cohérent et qu’il n’y a pas deux
+validations contradictoires.
+Étape 3 : enregistrer et intégrer le correctif.
+20
+git add app.js
+git commit -m "fix: renforcer la validation du nom"
+git switch main
+git merge --no-ff hotfix/validation-nom
+git tag -a v1.0.1 -m "Correctif urgent 1.0.1"
+Puis intégrer le correctif dans develop afin de ne pas le perdre lors de la
+prochaine livraison :
+git switch develop
+git merge --no-ff hotfix/validation-nom
+Question : pourquoi est-il nécessaire de reporter un hotfix dans la branche de
+développement ?
+Partie 9 — Publier le projet sur GitHub
+Créer un dépôt vide sur GitHub, sans générer automatiquement de README si le
+projet en possède déjà un.
+Dans Git Bash, remplacer l’URL ci-dessous par l’URL réelle du dépôt :
+git remote add origin https://github.com/UTILISATEUR/tp2-gestion-avancee.git
+git push -u origin main
+git push -u origin develop
+git push origin --tags
+Pour publier les branches de fonctionnalité si nécessaire :
+git push -u origin feature/recherche
+Vérifier le dépôt distant et l’historique des commits.
+5. Travail de synthèse à rendre
+1. Le dépôt Git contenant le projet.
+2. Les branches main et develop.
+3. Au moins deux branches de fonctionnalité et une branche hotfix.
+4. Un conflit résolu et un commit de résolution.
+5. Une démonstration de stash, rebase et cherry-pick.
+6. Un exemple d’annulation avec revert et un exercice avec reset.
+7. Les tags v1.0.0 et v1.0.1.
+8. Une capture de l’historique Git : git log --oneline --graph --decorate --all
+21
+Atelier 3 : Mise en place d’une chaîne CI/CD avec
+GitHub Actions
+1. Objectifs pédagogiques
+● Comprendre les principes de l’intégration continue (CI) et du déploiement
+continu (CD).
+● Créer un pipeline automatisé avec GitHub Actions.
+● Déclencher un workflow à chaque push ou pull request.
+● Exécuter des tests automatiques pour vérifier la qualité du code.
+● Construire et publier une application web.
+● Gérer les versions à l’aide de tags Git.
+● Comprendre le rôle des pipelines dans une démarche DevOps.
+2. Contexte du TP
+Dans le TP précédent, on a développé une application web de gestion des
+apprenants et appris à utiliser Git, les branches, les commits, les tags et les fusions.
+Dans ce troisième TP, l’équipe souhaite automatiser les vérifications du code. À
+chaque modification envoyée sur GitHub, un pipeline doit :
+1. Récupérer le code source.
+2. Préparer l’environnement d’exécution.
+3. Vérifier automatiquement le code.
+4. Exécuter les tests.
+5. Indiquer si la modification peut être intégrée.
+6. Permettre ensuite de publier l’application.
+L’application utilisée est une version simple de Gestion des apprenants, développée
+avec HTML, CSS et JavaScript.
+3. Architecture de la chaîne CI/CD
+Étape 1 Développeur Modifie le code, commit et push
+Étape 2 GitHub Actions Déclenche automatiquement le
+workflow
+CI CD
+Vérification du code et tests Publication de la version validée
+Application publiée
+Accessible depuis un navigateur
+22
+Dans ce TP, la partie CI sera réalisée avec GitHub Actions. La publication sera
+réalisée dans une partie distincte avec GitHub Pages. La disponibilité des
+fonctionnalités dépend des paramètres du dépôt et des quotas du compte GitHub.
+Si vous réutilisez le dépôt du TP 2, conservez son historique et ses branches. Il n’est
+pas nécessaire de recommencer le projet.
+4. Partie 1 : Préparer le projet pour les tests automatiques
+Dans cette partie, nous allons ajouter une fonction de validation des noms et des
+tests unitaires. Pour pouvoir exécuter ces tests dans GitHub Actions, nous
+utiliserons Node.js et son module de test intégré, sans installer de framework
+supplémentaire.
+Étape 1 — Installer Node.js
+Si Node.js n’est pas encore installé, le télécharger depuis le site officiel :
+Environnement JavaScript permettant d’exécuter les tests sur l’ordinateur et dans le pipeline CI.
+Télécharger Node.js
+Dans Git Bash, vérifier l’installation :
+node --version
+npm --version
+Étape 2 — Créer une fonction de validation testable
+À la racine du projet, créer un fichier validation.js :
+function validerNom(nom) {
+return typeof nom === "string"
+&& nom.trim().length >= 2;
+}
+// Permet d'utiliser la fonction dans Node.js pour les tests.
+if (typeof module !== "undefined" && module.exports) {
+module.exports = { validerNom };
+}
+Cette fonction accepte les noms comportant au moins deux caractères après
+suppression des espaces superflus.
+23
+Étape 3 — Modifier index.html
+Ajouter validation.js avant app.js, juste avant la fermeture de la balise body :
+<script src="validation.js"></script>
+<script src="app.js"></script>
+Étape 4 — Modifier app.js
+Adapter la fonction d’ajout des apprenants :
+function ajouterapprenant() {
+const champ = document.getElementById("nom");
+const nom = champ.value.trim();
+if (!validerNom(nom)) {
+alert("Le nom doit contenir au moins deux caractères.");
+return;
+}
+const element = document.createElement("li");
+element.appendChild(document.createTextNode(nom + " "));
+const bouton = document.createElement("button");
+bouton.textContent = "Supprimer";
+bouton.onclick = function () {
+element.remove();
+};
+element.appendChild(bouton);
+document.getElementById("liste").appendChild(element);
+champ.value = "";
+}
+Étape 5 — Créer les tests unitaires
+Créer un dossier tests, puis un fichier tests/validation.test.js :
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { validerNom } = require("../validation.js");
+test("accepte un nom valide", () => {
+assert.equal(validerNom("Sara"), true);
+});
+test("refuse une chaîne vide", () => {
+assert.equal(validerNom(""), false);
+24
+});
+test("refuse un nom avec un seul caractère", () => {
+assert.equal(validerNom("A"), false);
+});
+test("refuse les espaces seuls", () => {
+assert.equal(validerNom(" "), false);
+});
+test("accepte un nom entouré d'espaces", () => {
+assert.equal(validerNom(" Sara "), true);
+});
+test("refuse une valeur qui n'est pas une chaîne", () => {
+assert.equal(validerNom(null), false);
+});
+Étape 6 — Exécuter les tests localement
+Dans Git Bash :
+node --test
+Le résultat attendu est de six tests réussis. Si un test échoue, corriger le code avant
+de poursuivre.
+Créer également un fichier package.json :
+{
+"name": "gestion-apprenants",
+"version": "1.0.0",
+"private": true,
+"scripts": {
+"test": "node --test",
+"check": "node --check app.js && node --check validation.js"
+}
+}
+Puis exécuter :
+npm test
+npm run check
+Question :
+Pourquoi est-il préférable de vérifier le fonctionnement du code localement avant
+de le pousser vers GitHub ?
+25
+5. Partie 2 : Créer le premier pipeline CI
+GitHub Actions exécute les instructions définies dans des fichiers YAML
+placés dans .github/workflows/.
+Un workflow peut être déclenché par un push ou une pull request.
+Étape 1 — Créer le dossier des workflows
+À la racine du projet :
+mkdir -p .github/workflows
+Créer ensuite le fichier :
+.github/workflows/ci.yml
+Étape 2 — Écrire le workflow CI
+Copier le code suivant dans ci.yml :
+name: CI - Gestion des apprenants
+on:
+push:
+branches: [main, develop]
+pull_request:
+branches: [main, develop]
+permissions:
+contents: read
+jobs:
+tests:
+name: Vérification et tests
+runs-on: ubuntu-latest
+steps:
+- name: Récupérer le code source
+uses: actions/checkout@v4
+- name: Installer Node.js
+uses: actions/setup-node@v4
+with:
+node-version: 22
+- name: Vérifier la syntaxe JavaScript
+run: npm run check
+- name: Exécuter les tests unitaires
+run: npm test
+26
+Ce pipeline réalise les opérations suivantes :
+Étape Rôle
+checkout Récupére les fichiers du dépôt.
+setup-node Prépare l’environnement Node.js.
+npm run check Vérifie la syntaxe des fichiers JavaScript.
+npm test Exécute les tests unitaires.
+Les actions utilisées sont des actions réutilisables publiées dans l’écosystème
+GitHub Actions.
+Étape 3 — Envoyer les modifications vers GitHub
+git add .
+git commit -m "test: ajouter les tests et le pipeline CI"
+git push origin develop
+Si vous n’avez pas de branche develop, utilisez votre branche de travail puis créez
+une pull request vers main.
+Étape 4 — Observer l’exécution du pipeline
+Sur GitHub :
+1. Ouvrir le dépôt.
+2. Cliquer sur l’onglet Actions.
+3. Ouvrir le workflow « CI - Gestion des apprenants ».
+4. Cliquer sur l’exécution la plus récente.
+5. Consulter les étapes et leurs journaux.
+Résultat attendu
+Vérification de la syntaxe
+Succès si les fichiers JavaScript ne contiennent pas d'erreur de syntaxe.
+Tests unitaires
+Succès si les six tests passent.
+Étape 5 — Simuler un échec de CI
+Modifier temporairement validation.js afin que la fonction accepte toujours les
+noms :
+27
+function validerNom(nom) {
+return true;
+}
+if (typeof module !== "undefined" && module.exports) {
+module.exports = { validerNom };
+}
+Puis :
+git add validation.js
+git commit -m "test: simuler une erreur de validation"
+git push origin develop
+Observer le résultat dans GitHub Actions.
+Résultat attendu : certains tests échouent, car des valeurs invalides sont acceptées.
+Le pipeline apparaît en échec.
+Restaurer ensuite la bonne fonction et envoyer la correction. Les tests doivent
+repasser au vert.
+Questions :
+1. Quelle différence existe-t-il entre un test exécuté localement et un test
+exécuté dans GitHub Actions ?
+2. Pourquoi le pipeline doit-il s’exécuter lors d'un pull request ?
+3. Que signifie une exécution rouge dans l’onglet Actions ?
+6. Partie 3 : Intégrer le contrôle qualité dans le workflow de développement
+L’objectif est maintenant de relier Git, les branches et le pipeline CI.
+Étape 1 — Créer une branche de fonctionnalité
+git switch develop
+git switch -c feature/message-accueil
+Dans index.html, ajouter un message d’accueil, par exemple :
+<p>Bienvenue dans la plateforme de gestion des apprenants.</p>
+Enregistrer puis publier la branche :
+git add index.html
+git commit -m "feat: ajouter un message d'accueil"
+git push -u origin feature/message-accueil
+28
+Étape 2 — Créer un pull request
+Sur GitHub :
+1. Ouvrir le dépôt.
+2. Créer une pull request de feature/message-accueil vers develop.
+3. Attendre l’exécution du workflow CI.
+4. Vérifier que les tests réussissent avant la fusion.
+Étape 3 — Observer le cycle de travail
+1. Créer une branche feature et Isoler la fonctionnalité
+2. Commit et push et Envoyer les changements
+3. Exécuter la CI et Vérifier la syntaxe et les tests
+4. Créer un pull request et Demander la revue du code
+5. Fusionner vers develop et Intégrer si les contrôles réussissent
+7. Partie 4 : Déployer automatiquement avec GitHub Pages
+Nous allons maintenant mettre en place une première étape de CD : publier
+l’application web statique après validation du pipeline CI.
+GitHub Pages est adapté à ce projet, car il contient uniquement des fichiers HTML,
+CSS et JavaScript côté navigateur. Il ne nécessite pas de serveur backend.
+Étape 1 — Vérifier le dépôt
+Vérifier que les fichiers suivants sont présents :
+gestion-apprenants/
+├── index.html
+├── style.css
+├── app.js
+├── validation.js
+├── package.json
+├── tests/
+│ └── validation.test.js
+└── .github/
+└── workflows/
+└── ci.yml
+29
+Étape 2 — Configurer GitHub Pages
+Dans le dépôt GitHub :
+1. Ouvrir Settings.
+2. Cliquer sur Pages.
+3. Dans la configuration de publication, sélectionner GitHub Actions si ce choix
+est proposé.
+4. Enregistrer les paramètres.
+Étape 3 — Créer le workflow de déploiement
+Créer un second fichier :
+.github/workflows/deploy.yml
+Copier le code suivant :
+name: CD - Déploiement GitHub Pages
+on:
+push:
+branches: [main]
+permissions:
+contents: read
+concurrency:
+group: pages
+cancel-in-progress: true
+jobs:
+build:
+name: Vérifier et préparer le site
+runs-on: ubuntu-latest
+steps:
+- name: Récupérer le code
+uses: actions/checkout@v4
+- name: Installer Node.js
+uses: actions/setup-node@v4
+with:
+node-version: 22
+30
+- name: Vérifier la syntaxe
+run: npm run check
+- name: Exécuter les tests
+run: npm test
+- name: Préparer les fichiers du site
+run: |
+mkdir public
+cp index.html app.js validation.js public/
+if [ -f style.css ]; then cp style.css public/; fi
+- name: Préparer l'artefact Pages
+uses: actions/upload-pages-artifact@v3
+with:
+path: public
+deploy:
+name: Publier le site
+needs: build
+runs-on: ubuntu-latest
+permissions:
+pages: write
+id-token: write
+environment:
+name: github-pages
+url: ${{ steps.deployment.outputs.page_url }}
+steps:
+- name: Déployer sur GitHub Pages
+id: deployment
+uses: actions/deploy-pages@v4
+Explication importante :
+le job deploy dépend du job build grâce à needs: build. Ainsi, le déploiement
+n’est exécuté que si les vérifications et les tests réussissent. Les actions de
+publication utilisées suivent le mécanisme de déploiement GitHub Pages par
+GitHub Actions.
+31
+Étape 4 — Publier la version
+Fusionner la fonctionnalité validée dans main via un pull request. Une fois le
+commit intégré, envoyer les modifications si nécessaire :
+git switch main
+git pull origin main
+Le push sur main déclenche le workflow de déploiement.
+Dans GitHub, ouvrir Actions et vérifier que les jobs build et deploy réussissent.
+Le site sera accessible à l’URL indiquée par GitHub Pages, généralement sous la
+forme :
+https://UTILISATEUR.github.io/NOM-DU-DEPOT/
+Cette URL est un modèle : il faut utiliser l’adresse réellement affichée dans les
+paramètres Pages du dépôt.
+Attention : si l’application utilise des chemins absolus ou des ressources externes, il
+faudra vérifier qu’elles fonctionnent dans le sous-répertoire GitHub Pages.
+8. Partie 5 :Gestion des versions et publication d’une release
+Le TP 2 a introduit les tags Git. Dans cette partie, nous allons utiliser un tag pour
+identifier une version stable du projet.
+Étape 1 — Créer un tag de version
+Après avoir vérifié que main contient la version validée :
+git switch main
+git pull origin main
+git tag -a v1.0.0 -m "Première version stable"
+git push origin v1.0.0
+Étape 2 — Vérifier le résultat
+Sur GitHub :
+1. Ouvrir le dépôt.
+2. Aller dans Releases.
+3. Créer une release à partir du tag v1.0.0.
+4. Ajouter une description des fonctionnalités livrées.
+32
+Le workflow deploy.yml précédent se déclenche sur les push de la branche main,
+et non sur les tags. Pour déployer automatiquement à la création d’un tag, il
+faudrait adapter le déclencheur du workflow.
+Question : quelle est la différence entre un commit, un tag et une release GitHub ?
+9. Travail demandé
+Chaque apprenant doit remettre :
+● Le lien du dépôt GitHub.
+● Le workflow CI ci.yml.
+● Le workflow de déploiement deploy.yml.
+● Les six tests unitaires et leurs résultats.
+● Une capture d’écran d’un pipeline réussi.
+● Une capture d’écran d’un pipeline en échec provoqué volontairement.
+● L’URL de l’application publiée sur GitHub Pages.
+● Un tag v1.0.0.
+● Un compte rendu de deux pages maximum expliquant le fonctionnement du
+pipeline.
+10. Ressources officielles
+● GitHub Actions — Documentation officielle
+● Syntaxe des workflows GitHub Actions
+● Événements qui déclenchent les workflows
+● Déployer avec GitHub Actions
+33
+Atelier 4 : Docker Fundamentals - Images,
+Conteneurs et Dockerfile
+1. Objectifs pédagogiques
+● comprendre la différence entre image et conteneur ;
+● utiliser les principales commandes Docker ;
+● rechercher et récupérer une image ;
+● créer, démarrer, arrêter et supprimer des conteneurs ;
+● comprendre le port mapping ;
+● analyser les logs d'un conteneur ;
+● créer une image avec un Dockerfile ;
+● utiliser .dockerignore ;
+● comprendre le cache des couches Docker ;
+● appliquer quelques bonnes pratiques de construction d'images.
+2. Contexte du TP
+Docker permet de packager une application avec l'environnement nécessaire à son
+exécution dans une image standardisée et reproductible, qui pourra être construite,
+testée, distribuée et exécutée de manière cohérente dans une chaîne DevOps.
+On a utilisé Git dans les premiers ateliers pour montrer “Comment gérer et
+collaborer sur mon code ?”
+Dans cet atelier , on va découvrir "Comment rendre une application portable et son
+environnement reproductible ?" avec Docker
+Partie 1 : Environnement de travail Docker
+Installation de Docker sur Windows :
+Étape 1 — Télécharger Docker Desktop
+https://docs.docker.com/desktop/setup/install/windows-install/
+Ouvrez le site officiel et téléchargez Docker Desktop pour Windows.
+Étape 2 — Installer WSL 2
+Ouvrez PowerShell en tant qu’administrateur, puis exécutez :
+wsl --install
+Redémarrez l’ordinateur si Windows le demande. Si WSL est déjà installé, vous
+pouvez vérifier ou mettre à jour sa version avec wsl --version et wsl --update.
+34
+Étape 3 — Installer et lancer Docker Desktop
+- Exécutez le fichier téléchargé.
+- Conservez l’option WSL 2 si elle est proposée.
+- Terminez l’installation et redémarrez si nécessaire.
+- Ouvrez Docker Desktop et acceptez les conditions d’utilisation.
+Étape 4— Vérifier l’istallation Docker Desktop
+Vérifier que Docker est correctement installé.
+docker --version
+Questions
+● Quelle est la version installée ?
+● Combien d'images sont présentes localement ?
+● Docker est-il en cours d'exécution ?
+Partie 2 : Image vs Conteneur
+Exercice 1 : Recherche d'une image
+Rechercher l'image Nginx.
+docker search nginx
+Questions
+● Qu'est-ce qu'une image Docker ?
+● Une image est-elle exécutable directement ?
+● Quel rôle joue Docker Hub ?
+Exercice 2 : Téléchargement d'une image
+Télécharger l'image officielle Nginx :
+docker pull nginx
+Vérifier :
+docker images
+Questions
+● Quelle est la taille de l'image ?
+● Quels tags sont disponibles ?
+Exercice 3 : Création d'un conteneur
+Créer un conteneur :
+docker run nginx
+Ouvrir un autre terminal :
+35
+docker ps
+Puis :
+docker ps -a
+Questions
+● Quelle différence entre image et conteneur ?
+● Combien de conteneurs peuvent être créés à partir d'une même image ?
+Partie 3 : Cycle de vie d'un conteneur
+Créer un conteneur nommé :
+docker run -d --name web1 nginx
+Vérifier :
+docker ps
+Arrêt du conteneur
+docker stop web1
+Vérifier :
+docker ps -a
+Redémarrage
+docker start web1
+Suppression
+docker stop web1
+docker rm web1
+Partie 4 : Port Mapping
+Lancer un serveur web :
+docker run -d --name web2 -p 8080:80 nginx
+Ouvrir :
+http://localhost:8080
+Afficher le conteneur :
+docker ps
+Analyse
+Décomposer :
+-p 8080:80
+36
+Question
+Compléter :
+Port machine hôte : _______
+Port conteneur : _______
+Modification
+Tester :
+docker run -d --name web3 -p 9090:80 nginx
+Puis :
+http://localhost:9090
+Conclusion attendue
+Le même service peut être exposé sur plusieurs ports de la machine hôte.
+Partie 5 : Consultation des logs
+docker logs web2
+Mode continu :
+docker logs -f web2
+Génération d'activité
+Accéder plusieurs fois à :
+http://localhost:8080
+Observer les logs.
+Questions
+● À quoi servent les logs ?
+● Quel intérêt en DevOps ?
+● Pourquoi consulter les logs avant de redémarrer un conteneur ?
+37
+Partie 6 : Création d'une image personnalisée
+Créer le répertoire :
+docker-tp/
+Structure :
+docker-tp
+index.html
+Dockerfile
+Fichier index.html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Docker TP</title>
+</head>
+<body>
+<h1>Bienvenue dans Docker</h1>
+<h2>Premier Dockerfile</h2>
+</body>
+</html>
+Dockerfile
+Dockerfile
+FROM nginx
+COPY index.html /usr/share/nginx/html/index.html
+Construction
+docker build -t tp-nginx:v1 .
+Vérification :
+docker images
+Exécution
+docker run -d --name monsite -p 8081:80 tp-nginx:v1
+Ouvrir :
+http://localhost:8081
+Questions
+● Quel est le rôle de FROM ?
+● Quel est le rôle de COPY ?
+● Qu'est-ce qu'un Dockerfile ?
+38
+Atelier 5 : Docker Fundamentals - Images,
+Conteneurs et Dockerfile
+1. Objectifs pédagogiques
+● Construire une image personnalisée avec un Dockerfile optimisé.
+● Conteneuriser une application web et une base de données PostgreSQL.
+● Orchestrer plusieurs services avec Docker Compose.
+● Gérer les réseaux, volumes persistants, variables d’environnement et health
+checks.
+● Diagnostiquer les erreurs à partir des logs et de l’état des conteneurs.
+● Réduire la taille d’une image et exécuter l’application avec un utilisateur non
+privilégié.
+● Tester la robustesse et la reproductibilité du déploiement.
+● Préparer le projet à une intégration CI/CD.
+2. Scénario professionnel
+Une université souhaite déployer une application de gestion des étudiants.
+L’application doit permettre de consulter la liste des étudiants et d’en ajouter de
+nouveaux. Les données doivent être conservées après l’arrêt ou la recréation des
+conteneurs.
+L’équipe de développement doit livrer un environnement composé de deux
+services:
+Principe important : le client accède à Spring Boot par le port 8080. L'application
+Java accède à PostgreSQL via le nom du service Docker db et le port interne 5432. Le
+port PostgreSQL n'a pas besoin d'être publié sur la machine hôte.
+39
+Technologies utilisées
+Technologie Rôle
+Java 21 Langage de programmation
+Spring Boot Développement de l'API REST
+Spring Data JPA Accès aux données
+PostgreSQL Base de données
+Maven Gestion des dépendances et build
+Docker Conteneurisation de l'application
+Docker Compose Orchestration des conteneurs
+Git Gestion des versions
+JUnit 5 Tests unitaires
+Actuator Vérification de l'état de santé de l'application
+Partie 1 : Construire l'application Java et les opérations CRUD
+1.1. Créer le projet Spring Boot
+Générez un projet Spring Boot avec les dépendances suivantes :
+40
+● Spring Web : création des endpoints REST.
+● Spring Data JPA : accès aux données avec des entités Java.
+● PostgreSQL Driver : connexion à PostgreSQL.
+● Spring Boot Actuator : contrôle de l'état de santé de l'application.
+● Spring Boot Starter Test : tests unitaires et tests d'intégration.
+Utilisez Java 21 et Maven. Vous pouvez générer le projet depuis Spring Initializr :
+start.spring.io.
+1.2. Définir le modèle Etudiant
+Créez la classe Etudiant.java dans le package model.
+package com.universite.gestion.model;
+import jakarta.persistence.*;
+@Entity
+@Table(name = "etudiants")
+public class Etudiant {
+@Id
+@GeneratedValue(strategy =
+GenerationType.IDENTITY)
+private Long id;
+@Column(nullable = false, length = 100)
+private String nom;
+@Column(nullable = false, unique =
+true, length = 150)
+private String email;
+public Etudiant() {
+}
+public Etudiant(String nom, String email)
+{
+this.nom = nom;
+this.email = email;
+}
+public Long getId() {
+return id;
+}
+public String getNom() {
+return nom;
+}
+public void setNom(String nom) {
+this.nom = nom;
+}
+public String getEmail() {
+return email;
+}
+public void setEmail(String email) {
+this.email = email;
+}
+}
+À comprendre :
+● @Entity indique que la classe représente une entité persistante.
+● @Id désigne la clé primaire.
+● @GeneratedValue permet de générer automatiquement l'identifiant.
+● @Column(nullable = false) interdit une valeur nulle dans la colonne.
+● unique = true impose l'unicité de l'adresse e-mail au niveau de la base.
+41
+1.3. Créer le repository
+Dans repository/EtudiantRepository.java :
+package com.universite.gestion.repository;
+import com.universite.gestion.model.Etudiant;
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface EtudiantRepository
+extends JpaRepository<Etudiant, Long> {
+}
+En héritant de JpaRepository, l'interface fournit notamment les opérations
+save(), findAll(), findById(), deleteById() et existsById().
+1.4. Créer le contrôleur REST
+Dans controller/EtudiantController.java :
+package com.universite.gestion.controller;
+import com.universite.gestion.model.Etudiant;
+import com.universite.gestion.repository.EtudiantRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+@RestController
+@RequestMapping("/api/etudiants")
+public class EtudiantController {
+private final EtudiantRepository repository;
+public EtudiantController(EtudiantRepository repository) {
+this.repository = repository;
+}
+// READ : afficher tous les étudiants
+@GetMapping
+public List<Etudiant> lister() {
+return repository.findAll();
+}
+42
+// READ : afficher un étudiant par son identifiant
+@GetMapping("/{id}")
+public ResponseEntity<Etudiant> chercher(@PathVariable Long id) {
+return repository.findById(id)
+.map(ResponseEntity::ok)
+.orElse(ResponseEntity.notFound().build());
+}
+Ce contrôleur illustre les cinq endpoints nécessaires. Pour une application de
+production, il faudra ajouter une validation des entrées (@Valid), des DTO, une
+gestion centralisée des erreurs et une vérification des e-mails en double.
+1.5. Configurer la connexion à PostgreSQL
+Dans src/main/resources/application.properties :
+spring.application.name=gestion-etudiants
+server.port=8080
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/universite}
+spring.datasource.username=${DB_USERNAME:appuser}
+spring.datasource.password=${DB_PASSWORD:appdev}
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+management.endpoints.web.exposure.include=health
+management.endpoint.health.probes.enabled=true
+Les paramètres DB_URL, DB_USERNAME et DB_PASSWORD pourront être définis par
+Docker Compose. Les valeurs après : servent uniquement de valeurs par défaut
+pour le développement local ; elles ne doivent pas être utilisées comme identifiants
+de production.
+Pourquoi faut-il utiliser db comme nom d'hôte PostgreSQL dans Docker Compose,
+et non localhost ?
+Résultat attendu : à l'intérieur du conteneur Java, localhost désigne le conteneur
+Java lui-même. Le nom db permet de joindre le conteneur PostgreSQL via le DNS
+du réseau Docker.
+43
+Partie 2 : Construire le Dockerfile avec Maven et Java
+L'objectif est de construire une image Docker capable d'exécuter l'application sans
+installer Java ni Maven sur la machine de chaque utilisateur.
+2.1. Comprendre le multi-stage build
+Un Dockerfile multi-stage utilise plusieurs étapes :
+● Étape 1 — Build : compilation du code Java et génération du fichier JAR avec
+Maven.
+● Étape 2 — Runtime : copie du JAR dans une image Java plus légère, sans
+l'ensemble des outils de compilation.
+2.2. Créer le fichier Dockerfile
+Placez le fichier à la racine du projet :
+# Stage 1 : compilation avec Maven et Java 21
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /build
+# Copier d'abord le fichier Maven pour favoriser le cache
+COPY pom.xml .
+# Télécharger les dépendances
+RUN mvn -B dependency:go-offline
+# Copier les sources
+COPY src ./src
+# Compiler et produire le JAR exécutable
+RUN mvn -B clean package -DskipTests
+# Stage 2 : image d'exécution plus légère
+FROM eclipse-temurin:21-jre-jammy AS runtime
+WORKDIR /app
+44
+# Créer un utilisateur non privilégié
+RUN useradd --system --uid 10001 appuser
+# Copier uniquement le JAR produit par le stage précédent
+COPY --from=build --chown=10001:10001 \
+/build/target/*.jar /app/app.jar
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+Les noms exacts des images de base peuvent évoluer ; vérifiez leur disponibilité et,
+dans un projet industriel, privilégiez des versions maintenues et des images
+verrouillées par digest.
+Explication des instructions :
+Instruction Rôle
+FROM ... AS build Définit l'étape de compilation
+WORKDIR Définit le répertoire de travail
+COPY pom.xml Copie le fichier de configuration Maven
+dependency:go-offline Pré-télécharge les dépendances
+mvn clean package Compile et produit le JAR
+FROM ... AS runtime Commence l'image finale d'exécution
+COPY --from=build Récupère le JAR du premier stage
+USER 10001:10001 Exécute l'application sans privilèges root
+EXPOSE 8080 Documente le port utilisé par l'application
+ENTRYPOINT Définit la commande de démarrage
+Remarque : -DskipTests évite ici de lancer les tests pendant la création du JAR.
+Les tests devront être exécutés séparément et obligatoirement avant la publication
+de l'image.
+45
+2.3. Créer .dockerignore
+.git
+.gitignore
+.env
+.idea
+.vscode
+target
+*.log
+Ce fichier empêche Docker d'envoyer inutilement ces éléments dans le contexte de
+build.
+2.4. Construire et vérifier l'image
+Depuis le terminal PowerShell, à la racine du projet :
+docker build -t gestion-etudiants:1.0 .
+docker image ls
+docker image inspect gestion-etudiants:1.0
+docker history gestion-etudiants:1.0
+Questions :
+1. Quelle est la différence entre une image Docker et un conteneur ?
+2. Pourquoi le stage Maven n'est-il pas conservé dans l'image finale ?
+3. Quel est l'intérêt de copier pom.xml avant src/ ?
+4. Quel est l'impact de la suppression du répertoire target du contexte de
+build ?
+Livrable : le Dockerfile et une courte analyse de l'image obtenue.
+Partie 3 : Orchestrer Spring Boot et PostgreSQL avec
+Docker Compose
+3.1. Pourquoi Docker Compose ?
+Docker Compose permet de décrire plusieurs services dans un seul fichier et de les
+lancer ensemble.
+Il prend en charge les réseaux, les volumes, les variables d'environnement, les
+contrôles de santé et l'ordre de démarrage des services.
+46
+3.2. Préparer les variables d'environnement
+Créez un fichier .env à la racine :
+POSTGRES_DB=universite
+POSTGRES_USER=appuser
+POSTGRES_PASSWORD=MotDePasse_TP_2026
+Ajoutez .env au fichier .gitignore :
+.env
+target/
+*.log
+.idea/
+.vscode/
+Ces identifiants sont réservés au TP. Ne les réutilisez pas dans un environnement
+réel. Un fichier .env ne constitue pas un coffre-fort : il faut le protéger et ne jamais
+le versionner.
+3.3. Créer compose.yaml
+services:
+db:
+image: postgres:16-alpine
+restart: unless-stopped
+environment:
+POSTGRES_DB: ${POSTGRES_DB:?Définir POSTGRES_DB}
+POSTGRES_USER: ${POSTGRES_USER:?Définir POSTGRES_USER}
+POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Définir
+POSTGRES_PASSWORD}
+volumes:
+- donnees_postgres:/var/lib/postgresql/data
+networks:
+- reseau_interne
+healthcheck:
+test:
+- CMD-SHELL
+- pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+interval: 5s
+timeout: 3s
+retries: 10
+start_period: 10s
+web:
+build:
+47
+context: .
+dockerfile: Dockerfile
+restart: unless-stopped
+environment:
+DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+DB_USERNAME: ${POSTGRES_USER}
+DB_PASSWORD: ${POSTGRES_PASSWORD}
+ports:
+- "127.0.0.1:8080:8080"
+depends_on:
+db:
+condition: service_healthy
+networks:
+- reseau_interne
+healthcheck:
+test:
+- CMD
+- java
+- -version
+interval: 30s
+timeout: 5s
+retries: 3
+volumes:
+donnees_postgres:
+networks:
+reseau_interne:
+driver: bridge
+Attention au healthcheck de web : java -version vérifie seulement que Java est
+exécutable ; il ne vérifie pas que l'API répond. Pour un véritable contrôle de santé
+HTTP, ajoutez un outil adapté à l'image ou une commande de vérification HTTP
+disponible, puis testez l'endpoint /actuator/health. L'endpoint Actuator exige
+que la dépendance spring-boot-starter-actuator soit présente dans
+pom.xml.
+3.4. Comprendre les éléments de Compose
+● services : définit les conteneurs.
+● build : construit l'image Java depuis le Dockerfile.
+● environment : transmet les paramètres à l'application.
+● ports : rend l'API accessible depuis la machine hôte, uniquement via
+l'interface locale.
+48
+● depends_on : attend que PostgreSQL soit déclaré sain avant de démarrer le
+service web.
+● networks : permet la communication entre les services.
+● volumes : conserve les données PostgreSQL au-delà du cycle de vie d'un
+conteneur.
+● restart : définit la politique de redémarrage.
+3.5. Démarrer l'application
+docker compose config
+docker compose up --build -d
+docker compose ps
+docker compose logs -f web
+Pour examiner PostgreSQL :
+docker compose logs db
+docker compose exec db pg_isready -U appuser -d universite
+Pour arrêter les services :
+docker compose down
+Les données du volume nommé sont conservées. En revanche, docker compose
+down -v supprime également le volume déclaré par le projet et peut donc effacer
+les données du TP.
+49
